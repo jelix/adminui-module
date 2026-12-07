@@ -29,7 +29,7 @@ class AdminUIRegisterResponse extends AbstractHtmlResponse
 
         $cssClass = $this->_UIConfig->get('registerBodyCSSClass');
         if ($cssClass == '') {
-            $cssClass = "hold-transition register-page";
+            $cssClass = "register-page";
         }
         $this->addBodyClass($cssClass);
 
