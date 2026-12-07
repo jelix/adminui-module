@@ -103,24 +103,24 @@ class adminuiListener extends jEventListener
 
         $multilevel =  new SubMenu('multilevel', 'Multilevel', 40);
         $multilevel->setIcon('share');
-        $level1 = $multilevel->addLinkItem('Level One 1', '#', 'circle');
+        $level1 = $multilevel->addLinkItem('Level One 1', '#', 'circle-fill');
         $level1->setOrder(10);
         $level1->setBadgePill('5', $widget::BADGE_PILL_SUCCESS, 'a');
         $level1->setBadgePill('8', $widget::BADGE_PILL_WARNING, 'b');
         $level1->setBadgePill('2', $widget::BADGE_PILL_DANGER, 'c');
             $levelone =  new SubMenu('levelone', 'Level One 2', 20);
-            $levelone->setIcon('circle');
+            $levelone->setIcon('circle-fill');
             $levelone->addLinkItem('Level Two 1', '#', 'circle')->setOrder(10);
                 $leveltwo =  new SubMenu('leveltwo', 'Level Two 2', 20);
                 $leveltwo->setIcon('circle');
-                $leveltwo->addLinkItem('Level three 1', '#', 'circle')->setOrder(10);
-                $item = $leveltwo->addLinkItem('Level three 2', '#', 'circle');
+                $leveltwo->addLinkItem('Level three 1', '#', 'record-circle-fill')->setOrder(10);
+                $item = $leveltwo->addLinkItem('Level three 2', '#', 'record-circle-fill');
                 $item->setOrder(20);
                 //$item->setActive();
-                $leveltwo->addLinkItem('Level three 3', '#', 'circle')->setOrder(30);
+                $leveltwo->addLinkItem('Level three 3', '#', 'record-circle-fill')->setOrder(30);
             $levelone->addMenuItem($leveltwo);
         $multilevel->addMenuItem($levelone);
-        $multilevel->addLinkItem('Level One 3', '#', 'circle')->setOrder(30);
+        $multilevel->addLinkItem('Level One 3', '#', 'circle-fill')->setOrder(30);
 
         $navigation->addMenuItem($multilevel);
 

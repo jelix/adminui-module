@@ -102,9 +102,9 @@ htmlLogo="<b>Admin</b>UI"
 htmlLogoMini="<b>A</b>UI"
 htmlCopyright="<strong>Copyright &copy; 2022 <a href="https://jelix.org">Jelix</a>.</strong> MIT licence."
 
-bodyCSSClass="hold-transition skin-blue"
-bareBodyCSSClass=""
-loginBodyCSSClass="hold-transition login-page"
+bodyCSSClass="bg-body-tertiary"
+bareBodyCSSClass="bg-body-tertiary"
+loginBodyCSSClass="login-page"
 adminlteAssetsUrl="adminlte-assets/"
 
 dashboardTemplate="test~dashboard"
@@ -127,7 +127,7 @@ header.border=on
 header.smalltext=off
 
 ; .main-header.navbar-*
-header.color=blue
+header.color=sky
 
 ; .main-header.navbar-dark or .main-header.navbar-light
 header.darktext=off
@@ -158,7 +158,7 @@ sidebar.nav.smalltext = off
 
 ; .main-sidebar.sidebar-dark-<color> or .main-sidebar.sidebar-light-<color>
 sidebar.dark=on
-sidebar.current-item.color=blue
+;sidebar.current-item.color=blue
 
 ; body.layout-footer-fixed
 footer.fixed=off

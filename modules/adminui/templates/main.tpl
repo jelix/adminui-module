@@ -9,10 +9,11 @@
 
     <!-- Navbar -->
     <nav class="app-header navbar navbar-expand {$navbar->cssClass()}">
+        <div class="container-fluid">
         <!-- Left navbar links -->
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button"><i class="fas fa-bars"></i></a>
+                <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button"><i class="bi bi-list"></i></a>
             </li>
             {foreach $navbar->getLeftItems() as $items}
                 {$items}
@@ -27,28 +28,31 @@
             {if $navbar->showFullScreenMode()}
             <li class="nav-item">
                 <a class="nav-link" data-lte-toggle="fullscreen" href="#" role="button">
-                    <i class="fas fa-expand-arrows-alt"></i>
+                    <i class="bi bi-arrows-fullscreen"></i>
                 </a>
             </li>
             {/if}
             {if $controlSidebar->hasPanels()}
             <li class="nav-item">
-                <a class="nav-link"  data-slide="true" href="#" role="button">
-                    <i class="fas fa-th-large"></i>
+                <a class="nav-link" href="#" role="button" data-bs-toggle="offcanvas" data-bs-target="#control-sidebar">
+                    <i class="bi bi-grid"></i>
                 </a>
             </li>
             {/if}
         </ul>
+        </div>
     </nav>
     <!-- /.navbar -->
 
     <!-- Main Sidebar Container -->
-    <aside class="app-sidebar {$sidebar->cssClass()} elevation-4">
+    <aside class="app-sidebar {$sidebar->cssClass()}"{if $sidebar->dataThemeAttribute()} data-bs-theme="{$sidebar->dataThemeAttribute()}"{/if}>
         <!-- Brand Logo -->
-        <a href="{$j_basepath}" class="brand-link {$brandClass}">
-            {$appHtmlLogoMini}
-            <span class="brand-text fw-light">{$appHtmlLogo}</span>
-        </a>
+        <div class="sidebar-brand">
+            <a href="{$j_basepath}" class="brand-link {$brandClass}">
+                {$appHtmlLogoMini}
+                <span class="brand-text fw-light">{$appHtmlLogo}</span>
+            </a>
+        </div>
 
         {if $sidebar->isSearchFormMenuEnabled()}
             <!-- SidebarSearch Form -->
@@ -68,15 +72,15 @@
             </div>
         {/if}
         <!-- Sidebar -->
-        <div class="sidebar">
+        <div class="sidebar-wrapper">
             {include 'adminui~sidebar_menu'}
         </div>
     </aside>
 
-    <div class="app-main">
+    <main class="app-main">
         <section class="app-content-header">
             <div class="container-fluid">
-                <div class="row mb-2">
+                <div class="row">
                     <div class="col-sm-6">
                         <h1>
                             {$page_title|eschtml}
@@ -86,9 +90,9 @@
                     </div>
                     <div class="col-sm-6">
                         {if $breadcrumb}
-                        <ol class="breadcrumb float-sm-right">
+                        <ol class="breadcrumb float-sm-end">
                             {foreach $breadcrumb as $item}
-                            <li class="breadcrumb-item"><a href="{$item['url']}">{if isset($item['icon-class'])}<i class="fa fa-dashboard"></i>{/if} {$item['label']}</a></li>
+                            <li class="breadcrumb-item"><a href="{$item['url']}">{if isset($item['icon-class'])}<i class="{$item['icon-class']}"></i>{/if} {$item['label']}</a></li>
                             {/foreach}
                             <li class="breadcrumb-item active">{$page_title|eschtml}</li>
                         </ol>
@@ -103,7 +107,7 @@
         {$MAIN}
             </div>
         </section>
-    </div>
+    </main>
 
     <footer class="app-footer text-center {$footer->cssClass()}">
         {$footer}
