@@ -2,15 +2,13 @@
 <form action="{jurl 'test~default:recoverpassword'}" method="post">
     <div class="input-group mb-3">
         <input type="email" class="form-control" placeholder="Email">
-        <div class="input-group-append">
-            <div class="input-group-text">
-                <span class="fas fa-envelope"></span>
-            </div>
+        <div class="input-group-text">
+            <span class="bi bi-envelope"></span>
         </div>
     </div>
     <div class="row">
         <div class="col-12">
-            <button type="submit" class="btn btn-primary btn-block">Request new password</button>
+            <button type="submit" class="btn btn-primary w-100">Request new password</button>
         </div>
 
     </div>

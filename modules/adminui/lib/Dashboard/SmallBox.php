@@ -17,7 +17,7 @@ class SmallBox extends Box {
 
     protected $tplSelector = 'adminui~dashboard_small_box';
 
-    function __construct($id, $title, $information, $link='', $iconClass='' , $backgroundClass = 'bg-aqua')
+    function __construct($id, $title, $information, $link='', $iconClass='' , $backgroundClass = 'bg-info')
     {
         parent::__construct($id);
         $this->tpl = new \jTpl();

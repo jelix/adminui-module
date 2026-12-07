@@ -24,10 +24,10 @@ class UIConfig {
                 'htmlLogoMini' =>  '',
                 'htmlCopyright' =>  '',
 
-                'bodyCSSClass' =>  'hold-transition',
-                'bareBodyCSSClass' =>  'hold-transition login-page',
-                'loginBodyCSSClass' =>  'hold-transition login-page',
-                'registerBodyCSSClass' =>  'hold-transition register-page',
+                'bodyCSSClass' =>  '',
+                'bareBodyCSSClass' =>  'login-page',
+                'loginBodyCSSClass' =>  'login-page',
+                'registerBodyCSSClass' =>  'register-page',
                 'adminlteAssetsUrl' =>  '',
 
                 'dashboardTemplate' =>  '',
@@ -37,58 +37,33 @@ class UIConfig {
 
                 'showPreloader' => false,
 
-                //body.dark-mode
+                // activate the dark mode
                 'darkmode' =>  false,
 
-                //body.layout-navbar-fixed
                 'header.fixed' =>  false,
-
-                //.app-header.border-bottom-0
                 'header.border' =>  true,
-
-                //.app-header.text-sm
                 'header.smalltext' =>  false,
 
-                //.app-header.navbar-*
-                'header.color' =>  'white',
+                // text-bg-* see https://adminlte.io/themes/v4/UI/colors.html
+                'header.color' =>  '',
 
-                //.app-header.navbar-dark or .app-header.navbar-light
-                'header.darktext' =>  false,
+                //'header.darktext' =>  false,
 
-                //.brand-link.text-sm
                 'header.brand.smalltext ' =>  false,
 
-                //body.sidebar-collapse
                 'sidebar.collapsed' =>  false,
-
-                //body.layout-fixed
                 'sidebar.fixed' =>  false,
-
-                //body.sidebar-mini
-                //when collapsed, the sidebar is still visible in a mini format
                 'sidebar.mini' =>  true,
-
-                //.nav-sidebar.nav-flat
                 'sidebar.nav.flat.style' =>  false,
-                //.nav-sidebar.nav-compact
                 'sidebar.nav.compact' =>  false,
-                //.nav-sidebar.nav-child-indent
                 'sidebar.nav.child.indent' =>  false,
-                //.nav-sidebar.nav-collapse-hide-child
                 'sidebar.nav.child.collapsed' =>  false,
-                //.nav-sidebar.text-sm
                 'sidebar.nav.smalltext ' =>  false,
+                'sidebar.dark' =>  true,
 
-                //.app-sidebar.sidebar-dark-<color> or .app-sidebar.sidebar-light-<color>
-                    'sidebar.dark' =>  true,
-                'sidebar.current-item.color' =>  'primary',
-
-                //body.layout-footer-fixed
                 'footer.fixed' =>  false,
-                //.app-footer.text-sm
                 'footer.smalltext ' =>  false,
 
-                //body.text-sm
                 'body.smalltext ' =>  false,
             ),
             $config

@@ -165,7 +165,7 @@ class defaultCtrl extends jController
 
     function error404()
     {
-        $rep = $this->getResponse('html');
+        $rep = $this->getResponse('htmlbare');
         $rep->setHttpStatus(404, 'Not found');
         return $rep;
     }

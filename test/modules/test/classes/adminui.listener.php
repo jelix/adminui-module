@@ -1,7 +1,7 @@
 <?php
 /**
  * @author   Laurent Jouanneau
- * @copyright 2019 Laurent Jouanneau
+ * @copyright 2019-2026 Laurent Jouanneau
  * @link     http://jelix.org
  * @licence MIT
  */
@@ -55,12 +55,11 @@ class adminuiListener extends jEventListener
         $uim->navbar()->addItem($menu);
 
         $accountMenu = $uim->navbar()->accountMenu();
-        //$accountMenu->setNotAuthenticated('#signin');
-        $accountMenu->setAuthenticated('laurentj', 'Laurent Jouanneau', jUrl::get('test~default:login'), '#profile');
-        //$accountMenu->setAuthenticated('laurentj', 'Laurent Jouanneau', '#signout', '#profile', \jApp::urlBasePath().'adminlte-assets/dist/img/user2-160x160.jpg');
+        //$accountMenu->setNotAuthenticated(jUrl::get('test~default:login'));
+        $accountMenu->setAuthenticated('laurentj', 'Laurent Jouanneau', jUrl::get('test~default:login'), '#profile', \jApp::urlBasePath().'adminlte-assets/assets/img/user2-160x160.jpg');
         $accountMenu->addLink(new Link('#prefs', 'Your preferences'));
 
-        $messagesMenu = new \Jelix\AdminUI\NavBar\DropDownMessages('#messages');
+        $messagesMenu = new \Jelix\AdminUI\NavBar\DropDownMessages('#messages', 'Chat', 'chat-text');
         $uim->navbar()->addItem($messagesMenu);
 
         $messagesMenu->createAddMessage('first subject', '#firstmsg', '2019-08-01 10:30', 'Laurent');
@@ -70,8 +69,8 @@ class adminuiListener extends jEventListener
         $notifications = new \Jelix\AdminUI\NavBar\DropDownNotifications('#notifs');
         $uim->navbar()->addItem($notifications);
         $notifications->createAddNotification('first notification', '#firstnotif', '2022-02-01 12:00', 'envelope');
-        $notifications->createAddNotification( 'second notification', '#secondnotif', '2022-02-01 15:00', 'users');
-        $notifications->createAddNotification('third notification', '#thirdnotif', '2022-02-01 16:00', 'file');
+        $notifications->createAddNotification( 'second notification', '#secondnotif', '2022-02-01 15:00', 'people-fill');
+        $notifications->createAddNotification('third notification', '#thirdnotif', '2022-02-01 16:00', 'file-earmark-fill');
         $notifications->createAddNotification('notification number four', '#fournotif', '2022-01-30 08:00');
 
 
@@ -86,6 +85,7 @@ class adminuiListener extends jEventListener
         $dashboard->addJelixLinkItem('form', 'test~default:form', array(),'edit');
         $dashboard->addJelixLinkItem('err404', 'test~default:error404', array(),'edit');
         $dashboard->addJelixLinkItem('err500', 'test~default:error500', array(),'edit');
+        $dashboard->addJelixLinkItem('login', 'test~default:login', array(),'edit');
         $navigation->addMenuItem($dashboard);
 
         $layout = new SubMenu('layout', 'Layout Options', 20);
@@ -148,11 +148,11 @@ class adminuiListener extends jEventListener
     function onDashboardLoading($event) {
         /** @var Jelix\AdminUI\Dashboard\Items $dashboard */
         $dashboard = $event->dashboardItems;
-        $dashboard->addBox(new SmallBox('neworder', 'New Orders', '150','#', 'ion ion-bag', 'bg-info'));
-        $dashboard->addBox(new SmallBox('bouncerate', 'Bounce Rate', '53%', '#', 'ion ion-stats-bars', 'bg-success'));
-        $dashboard->addBox(new SmallBox2('cpu', 'CPU Traffic', '90%', 'fas fa-cog', 'bg-info elevation-1'));
-        $dashboard->addBox(new SmallBox2('sales', 'Sales', '760', 'fas fa-shopping-cart', ' bg-success elevation-1'));
-        $dashboard->addBox(new SmallBox2('newmembers', 'New Members', '2,000', 'fas fa-users', 'bg-warning elevation-1'));
+        $dashboard->addBox(new SmallBox('neworder', 'New Orders', '150','#', 'bi bi-bag', 'bg-info'));
+        $dashboard->addBox(new SmallBox('bouncerate', 'Bounce Rate', '53%', '#', 'bi bi-bar-chart', 'bg-success'));
+        $dashboard->addBox(new SmallBox2('cpu', 'CPU Traffic', '90%', 'bi bi-gear', 'bg-info'));
+        $dashboard->addBox(new SmallBox2('sales', 'Sales', '760', 'bi bi-cart', 'bg-success'));
+        $dashboard->addBox(new SmallBox2('newmembers', 'New Members', '2,000', 'bi bi-people', 'bg-warning'));
 
         $tpl = new jTpl();
         $tpl->assign('urlAdminLteAssets', \jApp::urlBasePath().\jApp::config()->adminui['adminlteAssetsUrl']);

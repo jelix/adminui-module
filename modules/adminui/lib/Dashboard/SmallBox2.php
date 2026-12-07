@@ -13,7 +13,7 @@ class SmallBox2 extends SmallBox {
 
     protected $tplSelector = 'adminui~dashboard_small_box2';
 
-    function __construct($id, $title, $information, $iconClass='' , $backgroundClass = 'bg-aqua')
+    function __construct($id, $title, $information, $iconClass='' , $backgroundClass = 'bg-info')
     {
         parent::__construct($id, $title, $information, '', $iconClass, $backgroundClass);
 

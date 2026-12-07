@@ -113,29 +113,32 @@
         {$footer}
     </footer>
     {if $controlSidebar->hasPanels()}
-    <aside class="control-sidebar control-sidebar-dark">
-        <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
-            {foreach $controlSidebar->getPanels() as $k => $panel}
-                <li class="nav-item">
-                    <a href="#control-sidebar-{$panel->getId()}-tab" title="{$panel->getLabel()|eschtml}"
-                    class="nav-link {if $k==0}active{/if}" data-bs-toggle="pill" role="tab"
-                       aria-controls="control-sidebar-{$panel->getId()}-tab" {if $k==0}aria-selected="true"{/if}
-                    >
-                        {if $panel->getIcon()}<i class="fa fa-{$panel->getIcon()}"></i>{else}{$panel->getLabel()|eschtml}{/if}</a></li>
-            {/foreach}
-        </ul>
-        <div class="tab-content">
-            {foreach $controlSidebar->getPanels() as $k=>$panel}
-            <div class="tab-pane {if $k==0}show active{/if}" id="control-sidebar-{$panel->getId()}-tab"
-                role="tabpanel" aria-labelledby="control-sidebar-{$panel->getId()}-tab"
-            >
-                {$panel->getContent()}
-            </div>
-            {/foreach}
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="control-sidebar" aria-labelledby="control-sidebar-label">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="control-sidebar-label">&nbsp;</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
-    </aside>
-    {* Add the sidebar's background. This div must be placed
-         immediately after the control sidebar *}
-    <div class="control-sidebar-bg"></div>
+        <div class="offcanvas-body">
+            <ul class="nav nav-tabs nav-justified" role="tablist">
+                {foreach $controlSidebar->getPanels() as $k => $panel}
+                    <li class="nav-item" role="presentation">
+                        <a href="#control-sidebar-{$panel->getId()}-tab" title="{$panel->getLabel()|eschtml}"
+                        class="nav-link {if $k==0}active{/if}" data-bs-toggle="pill" role="tab"
+                           aria-controls="control-sidebar-{$panel->getId()}-tab" {if $k==0}aria-selected="true"{/if}
+                        >
+                            {if $panel->getIcon()}<i class="bi bi-{$panel->getIcon()}"></i>{else}{$panel->getLabel()|eschtml}{/if}</a></li>
+                {/foreach}
+            </ul>
+            <div class="tab-content">
+                {foreach $controlSidebar->getPanels() as $k=>$panel}
+                <div class="tab-pane {if $k==0}show active{/if}" id="control-sidebar-{$panel->getId()}-tab"
+                    role="tabpanel" aria-labelledby="control-sidebar-{$panel->getId()}-tab"
+                >
+                    {$panel->getContent()}
+                </div>
+                {/foreach}
+            </div>
+        </div>
+    </div>
     {/if}
 </div>

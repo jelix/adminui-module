@@ -14,7 +14,7 @@ class SmallBoxProgress extends SmallBox {
 
     protected $tplSelector = 'adminui~dashboard_small_box_progress';
 
-    function __construct($id, $title, $information, $iconClass='' , $backgroundClass = 'bg-aqua')
+    function __construct($id, $title, $information, $iconClass='' , $backgroundClass = 'bg-info')
     {
         parent::__construct($id, $title, $information, '', $iconClass, $backgroundClass);
         $this->tpl->assign(array(
