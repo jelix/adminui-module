@@ -13,7 +13,7 @@ services:
     build:
       context: ./docker-conf/phpfpm
       args:
-        PHP_VERSION: ${PHP_VERSION}
+        php_version: ${PHP_VERSION}
     container_name: jelix_adminui_php
     environment:
       APP_USER_ID: ${FPM_USER_ID}
