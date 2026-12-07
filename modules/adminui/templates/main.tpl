@@ -50,6 +50,23 @@
             <span class="brand-text fw-light">{$appHtmlLogo}</span>
         </a>
 
+        {if $sidebar->isSearchFormMenuEnabled()}
+            <!-- SidebarSearch Form -->
+            <div class="sidebar-search" role="search">
+                <label class="visually-hidden" for="sidebar-search-input">{@adminui~ui.menu.searchform.label@}</label>
+                <input type="search"
+                       id="sidebar-search-input"
+                       class="form-control form-control-sm"
+                       placeholder="Filter menu…"
+                       autocomplete="off"
+                       data-lte-toggle="sidebar-search"
+                       data-lte-target="#navigation"
+                />
+                <p class="fs-7 text-secondary mt-2 mb-0" data-lte-search-empty role="status" hidden>
+                    {@adminui~ui.menu.searchform.no.results@}
+                </p>
+            </div>
+        {/if}
         <!-- Sidebar -->
         <div class="sidebar">
             {include 'adminui~sidebar_menu'}

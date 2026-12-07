@@ -20,16 +20,16 @@ htmlCopyright="<strong>Copyright &copy; 2022 <a href="https://jelix.org">Jelix</
 
 ; some CSS classes to set on the body element. Some of parameters below add 
 ; also some CSS classes on the body element
-bodyCSSClass="hold-transition skin-blue"
+bodyCSSClass="skin-blue"
 
 ; some CSS classes to set on the body element, for simple page
-bareBodyCSSClass="hold-transition login-page"
+bareBodyCSSClass="login-page"
 
 ; some CSS classes to set on the body element, for the login page
-loginBodyCSSClass="hold-transition login-page"
+loginBodyCSSClass="login-page"
 
 ; some CSS classes to set on the body element, for the register page
-registerBodyCSSClass="hold-transition register-page"
+registerBodyCSSClass="register-page"
 
 ; the url path to adminlte assets (without the base path of the application)
 adminlteAssetsUrl="adminlte-assets/"
@@ -94,7 +94,7 @@ sidebar.nav.smalltext = off
 ; the background of the sidebar is dark
 sidebar.dark=on
 
-; the selected item of the sidebar has the "primary" color. see https://adminlte.io/docs/3.2/layout.html
+; the selected item of the sidebar has the "primary" color. see https://adminlte.io/docs/3.2/layout.html FIXME
 sidebar.current-item.color=primary
 
 ; the footer is fixed 
