@@ -22,6 +22,9 @@ class adminuiModuleUpgrader_03adminlte4 extends \Jelix\Installer\Module\Installe
                     'adminui-assets/adminui.css',
                 ),
                 'js' =>array(
+                    'adminlte-assets/overlayscrollbars.browser.es6.min.js',
+                    'adminlte-assets/popper.min.js',
+                    'adminlte-assets/bootstrap.min.js',
                     'adminlte-assets/js/adminlte.min.js',
                     'adminui-assets/adminui.js',
                 ),
@@ -39,6 +42,9 @@ class adminuiModuleUpgrader_03adminlte4 extends \Jelix\Installer\Module\Installe
         $helpers->removeGlobalWebAssets('summernote', 'common');
         $helpers->removeGlobalWebAssets('moment', 'common');
         $helpers->removeGlobalWebAssets('tempusdominus', 'common');
+
+        $config = $helpers->getConfigIni();
+        $config->removeValue('header.darktext', 'adminui');
 
     }
 }

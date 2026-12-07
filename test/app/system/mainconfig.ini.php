@@ -91,6 +91,9 @@ adminlte.css[]=adminlte-assets/css/adminlte-colors.min.css
 adminlte.css[]=adminlte-assets/bootstrap-icons/bootstrap-icons.min.css
 adminlte.css[]=adminui-assets/SourceSansPro/SourceSansPro.css
 adminlte.css[]=adminui-assets/adminui.css
+adminlte.js[]=adminlte-assets/overlayscrollbars.browser.es6.min.js
+adminlte.js[]=adminlte-assets/popper.min.js
+adminlte.js[]=adminlte-assets/bootstrap.min.js
 adminlte.js[]=adminlte-assets/js/adminlte.min.js
 adminlte.js[]=adminui-assets/adminui.js
 
@@ -100,7 +103,7 @@ dashboard.require=adminlte
 appVersion=1.2.3
 htmlLogo="<b>Admin</b>UI"
 htmlLogoMini="<b>A</b>UI"
-htmlCopyright="<strong>Copyright &copy; 2022 <a href="https://jelix.org">Jelix</a>.</strong> MIT licence."
+htmlCopyright="<strong>Copyright &copy; 2026 <a href="https://jelix.org">Jelix</a>.</strong> MIT licence."
 
 bodyCSSClass="bg-body-tertiary"
 bareBodyCSSClass="bg-body-tertiary"

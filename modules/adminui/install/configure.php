@@ -44,6 +44,9 @@ class adminuiModuleConfigurator extends \Jelix\Installer\Module\Configurator {
                 'adminui-assets/adminui.css',
             ),
             'adminlte.js' =>array(
+                'adminlte-assets/overlayscrollbars.browser.es6.min.js',
+                'adminlte-assets/popper.min.js',
+                'adminlte-assets/bootstrap.min.js',
                 'adminlte-assets/js/adminlte.min.js',
                 'adminui-assets/adminui.js',
             ),
