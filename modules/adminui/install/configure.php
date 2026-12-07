@@ -1,7 +1,7 @@
 <?php
 /**
  * @author    Laurent Jouanneau
- * @copyright 2019 Laurent Jouanneau
+ * @copyright 2019-2026 Laurent Jouanneau
  * @link
  * @license    MIT
  */
@@ -36,47 +36,17 @@ class adminuiModuleConfigurator extends \Jelix\Installer\Module\Configurator {
         $configIni->setValue('htmllogin', "\\Jelix\\AdminUI\\Responses\\AdminUILoginResponse", 'responses');
         $configIni->setValue('htmlregister', "\\Jelix\\AdminUI\\Responses\\AdminUIRegisterResponse", 'responses');
         $configIni->setValues(array(
-            'jquery.js' => "adminlte-assets/plugins/jquery/jquery.js",
-            'adminlte-bootstrap.require' =>'jquery,jquery_ui',
-            //'adminlte-bootstrap.css' =>array('adminlte-assets/plugins/bootstrap/dist/css/bootstrap.min.css'),
-            'adminlte-bootstrap.js' =>array('adminlte-assets/plugins/bootstrap/js/bootstrap.bundle.min.js'),
-            'adminlte-fontawesome.css' =>array('adminlte-assets/plugins/fontawesome-free/css/all.min.css'),
-            'adminlte.require' =>'jquery,adminlte-bootstrap,adminlte-fontawesome',
             'adminlte.css' =>array(
-                'adminlte-assets/plugins/overlayScrollbars/css/OverlayScrollbars.min.css',
-                'adminlte-assets/dist/css/adminlte.min.css',
+                'adminlte-assets/css/adminlte.min.css',
+                'adminlte-assets/css/adminlte-colors.min.css',
+                'adminlte-assets/bootstrap-icons/bootstrap-icons.min.css',
                 'adminui-assets/SourceSansPro/SourceSansPro.css',
                 'adminui-assets/adminui.css',
             ),
             'adminlte.js' =>array(
-                'adminlte-assets/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js',
-                'adminlte-assets/plugins/jquery-mousewheel/jquery.mousewheel.js',
-                'adminlte-assets/plugins/fastclick/fastclick.js',
-                'adminlte-assets/dist/js/adminlte.min.js',
+                'adminlte-assets/js/adminlte.min.js',
                 'adminui-assets/adminui.js',
             ),
-
-            'knob.js' =>  ['adminlte-assets/plugins/jquery-knob/jquery.knob.min.js'],
-
-            'daterangepicker.require' =>  'moment',
-            'daterangepicker.js' =>  ['adminlte-assets/plugins/daterangepicker/daterangepicker.js'],
-            'daterangepicker.css' =>  ['adminlte-assets/plugins/daterangepicker/daterangepicker.css'],
-
-            'jqvmap.js' =>  ['adminlte-assets/plugins/jqvmap/jquery.vmap.js'],
-            'jqvmap.css' =>  ['adminlte-assets/plugins/jqvmap/jqvmap.css'],
-
-            'sparkline.js' =>  ['adminlte-assets/plugins/sparklines/sparkline.js'],
-
-            'chartjs.js' =>  ['adminlte-assets/plugins/chart.js/Chart.min.js'],
-            'chartjs.css' =>  ['adminlte-assets/plugins/chart.js/Chart.css'],
-
-            'summernote.js' =>  ['adminlte-assets/plugins/summernote/summernote-bs4.min.js'],
-
-            'moment.js' =>  ['adminlte-assets/plugins/moment/moment.min.js'],
-
-            'tempusdominus.require' => 'moment',
-            'tempusdominus.js' =>  ['adminlte-assets/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js'],
-            'tempusdominus.css' =>  ['adminlte-assets/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css'],
 
         ), 'webassets_common');
 

@@ -35,7 +35,7 @@ It will ask you how to install web assets (JS and CSS files):
 - by copying them into the www directory of your application, 
 - or by doing nothing if you define into your web server configuration, 
   1. an alias named `adminui-assets`  to `vendor/jelix/adminui-module/modules/adminui/www/adminui-assets/`.
-  2. an alias named `adminlte-assets`  to `vendor/vendor/almasaeed2010/adminlte/`.
+  2. an alias named `adminlte-assets`  to `vendor/jelix/adminui-module/modules/adminui/www/adminlte-assets/`.
 
 The configurator will create also some parameters into your application configuration:
 - it defines the jelix theme to `adminlte`

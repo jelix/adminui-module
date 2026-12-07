@@ -15,7 +15,8 @@
         "php": ">=8.2",
         "jelix/jelix": "dev-jelix-1.8.x",
         "jelix/wikirenderer-plugin": "1.7.*",
-        "almasaeed2010/adminlte": "~4.0.0"
+        "almasaeed2010/adminlte": "~4.10.4",
+        "twbs/bootstrap-icons": "~1.13.2"
     },
     "require-dev" : {
         

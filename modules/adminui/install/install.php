@@ -1,7 +1,7 @@
 <?php
 /**
  * @author    Laurent Jouanneau
- * @copyright 2019 Laurent Jouanneau
+ * @copyright 2019-2026 Laurent Jouanneau
  * @link
  * @license    MIT
  */
@@ -18,7 +18,7 @@ class adminuiModuleInstaller extends \Jelix\Installer\Module\Installer {
         $helpers->setupModuleWebFiles(
             $this->getParameter('wwwfiles'),
             'adminlte-assets',
-            jApp::appPath('vendor/almasaeed2010/adminlte/')
+            __DIR__ . '/../www/adminlte-assets'
         );
     }
 }

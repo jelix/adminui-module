@@ -11,8 +11,7 @@
         }
     ],
     "require": {
-        "php": ">=8.2",
-        "almasaeed2010/adminlte": "~4.0.0"
+        "php": ">=8.2"
     },
     "archive": {
         "exclude": ["/test"]

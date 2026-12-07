@@ -1,6 +1,23 @@
 Changelog
 =========
 
+
+2.0.0-pre
+----------
+
+
+- Upgrade AdminLTE from 3.12 to 4.10, and so from Bootstrap 4 to Bootstrap 5.
+- no more dependencies to the `almasaeed2010/adminlte` package, as it does not contain no more all "plugins" assets.
+  all web assets are now bundled into the module
+- it does not require jQuery any more. 
+  
+
+Upgrade:
+
+- read [the migration guide of AdminLTE](https://adminlte.io/themes/v4/docs/migration.html) to know how to migrate your templates. 
+- change your vhost alias for adminlte-assets, to the  modules/adminui/www/adminlte-assets/ directory
+
+
 1.1.1
 -----
 

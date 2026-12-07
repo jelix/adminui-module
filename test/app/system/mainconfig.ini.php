@@ -86,52 +86,15 @@ mailerType=file
 email="root@localhost"
 
 [webassets_common]
-jquery.js="adminlte-assets/plugins/jquery/jquery.js"
-
-adminlte-bootstrap.require=jquery,jquery_ui
-adminlte-bootstrap.js[]=adminlte-assets/plugins/bootstrap/js/bootstrap.bundle.min.js
-
-adminlte-fontawesome.css[]=adminlte-assets/plugins/fontawesome-free/css/all.min.css
-
-adminlte.require=jquery,adminlte-bootstrap,adminlte-fontawesome
-adminlte.css[]=adminlte-assets/dist/css/adminlte.min.css
-;adminlte.css[]=adminlte-assets/plugins/overlayScrollbars/css/OverlayScrollbars.min.css
+adminlte.css[]=adminlte-assets/css/adminlte.min.css
+adminlte.css[]=adminlte-assets/css/adminlte-colors.min.css
+adminlte.css[]=adminlte-assets/bootstrap-icons/bootstrap-icons.min.css
 adminlte.css[]=adminui-assets/SourceSansPro/SourceSansPro.css
 adminlte.css[]=adminui-assets/adminui.css
-;adminlte.js[]=adminlte-assets/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js
-;adminlte.js[]=adminlte-assets/plugins/jquery-mousewheel/jquery.mousewheel.js
-;adminlte.js[]=adminlte-assets/plugins/fastclick/fastclick.js
-adminlte.js[]=adminlte-assets/dist/js/adminlte.min.js
+adminlte.js[]=adminlte-assets/js/adminlte.min.js
 adminlte.js[]=adminui-assets/adminui.js
-;adminlte.include=
 
-knob.js[] = adminlte-assets/plugins/jquery-knob/jquery.knob.min.js
-
-daterangepicker.require=moment
-daterangepicker.js[]=adminlte-assets/plugins/daterangepicker/daterangepicker.js
-daterangepicker.css[]=adminlte-assets/plugins/daterangepicker/daterangepicker.css
-
-jqvmap.js[]=adminlte-assets/plugins/jqvmap/jquery.vmap.js
-jqvmap.css[]=adminlte-assets/plugins/jqvmap/jqvmap.css
-
-sparkline.js[]=adminlte-assets/plugins/sparklines/sparkline.js
-
-chartjs.js[]=adminlte-assets/plugins/chart.js/Chart.min.js
-chartjs.css[]=adminlte-assets/plugins/chart.js/Chart.css
-
-summernote.js[]=adminlte-assets/plugins/summernote/summernote-bs4.min.js
-
-moment.js[]=adminlte-assets/plugins/moment/moment.min.js
-
-tempusdominus.require=moment
-tempusdominus.js[]=adminlte-assets/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js
-tempusdominus.css[]=adminlte-assets/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css
-
-dashboard.require=adminlte,knob
-
-dashboard_map.require="dashboard,jqvmap,sparkline,daterangepicker"
-dashboard_sales_graph.require=dashboard,chartjs
-dashboard_calendar.require=dashboard,tempusdominus
+dashboard.require=adminlte
 
 [adminui]
 appVersion=1.2.3
