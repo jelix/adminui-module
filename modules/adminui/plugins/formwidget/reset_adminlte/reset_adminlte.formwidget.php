@@ -16,6 +16,6 @@ class reset_adminlteFormWidget extends reset_htmlFormWidget
     protected function getCSSClass()
     {
         $class = parent::getCSSClass();
-        return $class.' btn btn-default';
+        return $class.' btn btn-secondary';
     }
 }

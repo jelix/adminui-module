@@ -29,9 +29,9 @@ class choice_adminlteFormWidget extends choice_htmlFormWidget
      */
     protected function displayControl($widget)
     {
-        echo ' <div class="jforms-item-controls form-group">';
+        echo ' <div class="jforms-item-controls mb-3">';
         $widget->outputLabel();
-        echo '<div class="controls">';
+        echo '<div>';
         $widget->outputControl();
         $widget->outputHelp();
         echo "</div></div>\n";
@@ -58,9 +58,9 @@ class choice_adminlteFormWidget extends choice_htmlFormWidget
      */
     protected function displayControlValue($widget)
     {
-        echo '<li class="jforms-item-controls  form-group">';
+        echo '<li class="jforms-item-controls mb-3">';
         $widget->outputLabel('', false);
-        echo '<div class="controls col-sm-10">';
+        echo '<div class="col-sm-10">';
         $widget->outputControlValue();
         echo "</div></li>\n";
     }

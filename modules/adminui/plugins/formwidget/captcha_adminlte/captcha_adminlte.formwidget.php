@@ -31,7 +31,7 @@ class captcha_adminlteFormWidget extends captcha_htmlFormWidget
         echo '<input';
         $this->_outputAttr($attr);
         echo "/>\n";
-        echo '<span class="jforms-captcha-question help-block">',htmlspecialchars($data['question']),'</span> ';
+        echo '<span class="jforms-captcha-question form-text">',htmlspecialchars($data['question']),'</span> ';
 
         $this->outputJs();
     }

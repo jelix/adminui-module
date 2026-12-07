@@ -61,12 +61,12 @@ class adminlteFormBuilder extends \jelix\forms\Builder\HtmlBuilder
             if (!$this->_form->isActivated($ctrlref)) {
                 continue;
             }
-            echo '<div class="form-group">';
+            echo '<div class="mb-3">';
             if ($ctrl->type == 'group') {
                 $this->outputControl($ctrl);
             } else {
                 $this->outputControlLabel($ctrl);
-                echo '<div class="controls">';
+                echo '<div>';
                 $this->outputControl($ctrl);
                 echo "</div>\n";
             }
@@ -75,9 +75,9 @@ class adminlteFormBuilder extends \jelix\forms\Builder\HtmlBuilder
         echo "</div>\n</div>\n";
 
         if ($modal) {
-            echo "</div>\n".'<div class="modal-footer"><div class="jforms-submit-buttons box-footer">';
+            echo "</div>\n".'<div class="modal-footer"><div class="jforms-submit-buttons card-footer">';
         } else {
-            echo '<div class="jforms-submit-buttons form-actions card-footer">';
+            echo '<div class="jforms-submit-buttons card-footer">';
         }
         if ($ctrl = $this->_form->getReset()) {
             if ($this->_form->isActivated($ctrl->ref)) {
@@ -110,7 +110,7 @@ class adminlteFormBuilder extends \jelix\forms\Builder\HtmlBuilder
         $errors = $this->_form->getContainer()->errors;
         if (count($errors)) {
             $ctrls = $this->_form->getControls();
-            echo '<div id="'.$this->_name.'_errors" class="alert alert-block alert-error jforms-error-list">';
+            echo '<div id="'.$this->_name.'_errors" class="alert alert-danger jforms-error-list">';
             foreach ($errors as $cname => $err) {
                 if (!array_key_exists($cname, $ctrls) || !$this->_form->isActivated($ctrls[$cname]->ref)) {
                     continue;
@@ -167,12 +167,12 @@ class adminlteFormBuilder extends \jelix\forms\Builder\HtmlBuilder
             return;
         }
         $widget = $this->getWidget($ctrl, $this->rootWidget);
-        echo '<p class="help-block" id="'.$widget->getId().'-help">'.htmlspecialchars($ctrl->help).'</p>';
+        echo '<p class="form-text" id="'.$widget->getId().'-help">'.htmlspecialchars($ctrl->help).'</p>';
     }
 
     public function outputAllControlsValues()
     {
-        echo '<div class="card"><div class="card-body form-horizontal jforms-view">';
+        echo '<div class="card"><div class="card-body jforms-view">';
         foreach ($this->_form->getRootControls() as $ctrlref => $ctrl) {
             if ($ctrl->type == 'submit' || $ctrl->type == 'reset' ||
                 $ctrl->type == 'hidden' || $ctrl->type == 'captcha' ||
@@ -183,12 +183,12 @@ class adminlteFormBuilder extends \jelix\forms\Builder\HtmlBuilder
             if (!$this->_form->isActivated($ctrlref)) {
                 continue;
             }
-            echo '<div class="form-group">';
+            echo '<div class="mb-3">';
             if ($ctrl->type == 'group') {
                 $this->outputControlValue($ctrl);
             } else {
                 $this->outputControlLabel($ctrl, '', false);
-                echo '<div class="controls col-sm-10">';
+                echo '<div class="col-sm-10">';
                 $this->outputControlValue($ctrl);
                 echo "</div>\n";
             }

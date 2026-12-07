@@ -46,9 +46,9 @@ class group_adminlteFormWidget extends group_htmlFormWidget
      */
     protected function displayChildControl($widget)
     {
-        echo '<div class="form-group">';
+        echo '<div class="mb-3">';
         $widget->outputLabel();
-        echo '<div class="controls">';
+        echo '<div>';
         $widget->outputControl();
         $widget->outputHelp();
         echo "</div>\n</div>\n";
@@ -80,7 +80,7 @@ class group_adminlteFormWidget extends group_htmlFormWidget
 
     protected function displayEmptyValue()
     {
-        echo '<div class="controls col-sm-10">';
+        echo '<div class="col-sm-10">';
         parent::displayEmptyValue();
         echo "</div>\n";
     }
@@ -90,7 +90,7 @@ class group_adminlteFormWidget extends group_htmlFormWidget
      */
     protected function displayChildControlValue($widget)
     {
-        echo '<div class="form-group">';
+        echo '<div class="mb-3">';
         $widget->outputLabel('', false);
         echo '<div class="col-sm-10">';
         $widget->outputControlValue();
