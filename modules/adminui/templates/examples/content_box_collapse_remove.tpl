@@ -4,11 +4,11 @@
         <h3 class="card-title">Title</h3>
 
         <div class="card-tools">
-            <button type="button" class="btn bg-info btn-sm" data-card-widget="collapse">
-                <i class="fas fa-minus"></i>
+            <button type="button" class="btn bg-info btn-sm" data-lte-toggle="card-collapse">
+                <i class="bi bi-dash"></i>
             </button>
-            <button type="button" class="btn bg-info btn-sm" data-card-widget="remove">
-                <i class="fas fa-times"></i>
+            <button type="button" class="btn bg-info btn-sm" data-lte-toggle="card-remove">
+                <i class="bi bi-x-lg"></i>
             </button>
         </div>
     </div>

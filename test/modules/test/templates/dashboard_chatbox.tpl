@@ -3,15 +3,15 @@
         <h3 class="card-title">Direct Chat</h3>
 
         <div class="card-tools">
-            <span title="3 New Messages" class="badge badge-primary">3</span>
-            <button type="button" class="btn btn-tool" data-card-widget="collapse">
-                <i class="fas fa-minus"></i>
+            <span title="3 New Messages" class="badge text-bg-primary">3</span>
+            <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                <i class="bi bi-dash"></i>
             </button>
             <button type="button" class="btn btn-tool" title="Contacts" data-widget="chat-pane-toggle">
-                <i class="fas fa-comments"></i>
+                <i class="bi bi-chat-dots"></i>
             </button>
-            <button type="button" class="btn btn-tool" data-card-widget="remove">
-                <i class="fas fa-times"></i>
+            <button type="button" class="btn btn-tool" data-lte-toggle="card-remove">
+                <i class="bi bi-x-lg"></i>
             </button>
         </div>
     </div>
@@ -22,8 +22,8 @@
             <!-- Message. Default to the left -->
             <div class="direct-chat-msg">
                 <div class="direct-chat-infos clearfix">
-                    <span class="direct-chat-name float-left">Alexander Pierce</span>
-                    <span class="direct-chat-timestamp float-right">23 Jan 2:00 pm</span>
+                    <span class="direct-chat-name float-start">Alexander Pierce</span>
+                    <span class="direct-chat-timestamp float-end">23 Jan 2:00 pm</span>
                 </div>
                 <!-- /.direct-chat-infos -->
                 <img class="direct-chat-img" src="{$urlAdminLteAssets}dist/img/user1-128x128.jpg" alt="message user image">
@@ -38,8 +38,8 @@
             <!-- Message to the right -->
             <div class="direct-chat-msg right">
                 <div class="direct-chat-infos clearfix">
-                    <span class="direct-chat-name float-right">Sarah Bullock</span>
-                    <span class="direct-chat-timestamp float-left">23 Jan 2:05 pm</span>
+                    <span class="direct-chat-name float-end">Sarah Bullock</span>
+                    <span class="direct-chat-timestamp float-start">23 Jan 2:05 pm</span>
                 </div>
                 <!-- /.direct-chat-infos -->
                 <img class="direct-chat-img" src="{$urlAdminLteAssets}dist/img/user3-128x128.jpg" alt="message user image">
@@ -54,8 +54,8 @@
             <!-- Message. Default to the left -->
             <div class="direct-chat-msg">
                 <div class="direct-chat-infos clearfix">
-                    <span class="direct-chat-name float-left">Alexander Pierce</span>
-                    <span class="direct-chat-timestamp float-right">23 Jan 5:37 pm</span>
+                    <span class="direct-chat-name float-start">Alexander Pierce</span>
+                    <span class="direct-chat-timestamp float-end">23 Jan 5:37 pm</span>
                 </div>
                 <!-- /.direct-chat-infos -->
                 <img class="direct-chat-img" src="{$urlAdminLteAssets}dist/img/user1-128x128.jpg" alt="message user image">
@@ -70,8 +70,8 @@
             <!-- Message to the right -->
             <div class="direct-chat-msg right">
                 <div class="direct-chat-infos clearfix">
-                    <span class="direct-chat-name float-right">Sarah Bullock</span>
-                    <span class="direct-chat-timestamp float-left">23 Jan 6:10 pm</span>
+                    <span class="direct-chat-name float-end">Sarah Bullock</span>
+                    <span class="direct-chat-timestamp float-start">23 Jan 6:10 pm</span>
                 </div>
                 <!-- /.direct-chat-infos -->
                 <img class="direct-chat-img" src="{$urlAdminLteAssets}dist/img/user3-128x128.jpg" alt="message user image">
@@ -96,7 +96,7 @@
                         <div class="contacts-list-info">
                           <span class="contacts-list-name">
                             Count Dracula
-                            <small class="contacts-list-date float-right">2/28/2015</small>
+                            <small class="contacts-list-date float-end">2/28/2015</small>
                           </span>
                             <span class="contacts-list-msg">How have you been? I was...</span>
                         </div>
@@ -111,7 +111,7 @@
                         <div class="contacts-list-info">
                           <span class="contacts-list-name">
                             Sarah Doe
-                            <small class="contacts-list-date float-right">2/23/2015</small>
+                            <small class="contacts-list-date float-end">2/23/2015</small>
                           </span>
                             <span class="contacts-list-msg">I will be waiting for...</span>
                         </div>
@@ -126,7 +126,7 @@
                         <div class="contacts-list-info">
                           <span class="contacts-list-name">
                             Nadia Jolie
-                            <small class="contacts-list-date float-right">2/20/2015</small>
+                            <small class="contacts-list-date float-end">2/20/2015</small>
                           </span>
                             <span class="contacts-list-msg">I'll call you back at...</span>
                         </div>
@@ -141,7 +141,7 @@
                         <div class="contacts-list-info">
                           <span class="contacts-list-name">
                             Nora S. Vans
-                            <small class="contacts-list-date float-right">2/10/2015</small>
+                            <small class="contacts-list-date float-end">2/10/2015</small>
                           </span>
                             <span class="contacts-list-msg">Where is your new...</span>
                         </div>
@@ -156,7 +156,7 @@
                         <div class="contacts-list-info">
                           <span class="contacts-list-name">
                             John K.
-                            <small class="contacts-list-date float-right">1/27/2015</small>
+                            <small class="contacts-list-date float-end">1/27/2015</small>
                           </span>
                             <span class="contacts-list-msg">Can I take a look at...</span>
                         </div>
@@ -171,7 +171,7 @@
                         <div class="contacts-list-info">
                           <span class="contacts-list-name">
                             Kenneth M.
-                            <small class="contacts-list-date float-right">1/4/2015</small>
+                            <small class="contacts-list-date float-end">1/4/2015</small>
                           </span>
                             <span class="contacts-list-msg">Never mind I found...</span>
                         </div>
@@ -189,9 +189,7 @@
         <form action="#" method="post">
             <div class="input-group">
                 <input type="text" name="message" placeholder="Type Message ..." class="form-control">
-                <span class="input-group-append">
-                      <button type="button" class="btn btn-primary">Send</button>
-                    </span>
+                <button type="button" class="btn btn-primary">Send</button>
             </div>
         </form>
     </div>

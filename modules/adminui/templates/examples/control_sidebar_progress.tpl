@@ -5,11 +5,11 @@
         <a href="javascript:void(0)">
             <h4 class="control-sidebar-subheading">
                 Custom Template Design
-                <span class="label label-danger pull-right">70%</span>
+                <span class="badge text-bg-danger float-end">70%</span>
             </h4>
 
-            <div class="progress progress-xxs">
-                <div class="progress-bar progress-bar-danger" style="width: 70%"></div>
+            <div class="progress" style="height: 3px;">
+                <div class="progress-bar bg-danger" style="width: 70%"></div>
             </div>
         </a>
     </li>
@@ -17,11 +17,11 @@
         <a href="javascript:void(0)">
             <h4 class="control-sidebar-subheading">
                 Update Resume
-                <span class="label label-success pull-right">95%</span>
+                <span class="badge text-bg-success float-end">95%</span>
             </h4>
 
-            <div class="progress progress-xxs">
-                <div class="progress-bar progress-bar-success" style="width: 95%"></div>
+            <div class="progress" style="height: 3px;">
+                <div class="progress-bar bg-success" style="width: 95%"></div>
             </div>
         </a>
     </li>
@@ -29,11 +29,11 @@
         <a href="javascript:void(0)">
             <h4 class="control-sidebar-subheading">
                 Laravel Integration
-                <span class="label label-warning pull-right">50%</span>
+                <span class="badge text-bg-warning float-end">50%</span>
             </h4>
 
-            <div class="progress progress-xxs">
-                <div class="progress-bar progress-bar-warning" style="width: 50%"></div>
+            <div class="progress" style="height: 3px;">
+                <div class="progress-bar bg-warning" style="width: 50%"></div>
             </div>
         </a>
     </li>
@@ -41,11 +41,11 @@
         <a href="javascript:void(0)">
             <h4 class="control-sidebar-subheading">
                 Back End Framework
-                <span class="label label-primary pull-right">68%</span>
+                <span class="badge text-bg-primary float-end">68%</span>
             </h4>
 
-            <div class="progress progress-xxs">
-                <div class="progress-bar progress-bar-primary" style="width: 68%"></div>
+            <div class="progress" style="height: 3px;">
+                <div class="progress-bar bg-primary" style="width: 68%"></div>
             </div>
         </a>
     </li>
