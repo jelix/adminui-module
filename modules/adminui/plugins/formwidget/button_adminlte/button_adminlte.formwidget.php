@@ -16,6 +16,6 @@ class button_adminlteFormWidget extends button_htmlFormWidget
     protected function getCSSClass()
     {
         $class = parent::getCSSClass();
-        return $class.' btn btn-default';
+        return $class.' btn btn-secondary';
     }
 }

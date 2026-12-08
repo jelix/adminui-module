@@ -29,7 +29,7 @@ class AdminUILoginResponse extends AbstractHtmlResponse
 
         $cssClass = $this->_UIConfig->get('loginBodyCSSClass');
         if ($cssClass == '') {
-            $cssClass = "hold-transition login-page";
+            $cssClass = "login-page";
         }
         $this->addBodyClass($cssClass);
 

@@ -1,7 +1,7 @@
 <?php
 /**
  * @author   Laurent Jouanneau
- * @copyright 2019-2022 Laurent Jouanneau
+ * @copyright 2019-2026 Laurent Jouanneau
  * @link     http://jelix.org
  * @licence MIT
  */
@@ -46,14 +46,17 @@ class NavBar extends Bar {
     function setColor($color, $darkmode)
     {
         $this->_config->set('header.color', $color);
-        $this->_config->set('header.darktext', $darkmode);
+        //$this->_config->set('header.darktext', $darkmode);
     }
 
     function cssClass()
     {
-        return 'navbar-'.$this->_config->get('header.color').
-            ($this->_config->get('header.darktext')?' navbar-light':' navbar-dark').
-            ($this->_config->get('header.border')?' border-bottom-0':'').
+        $headerColor = $this->_config->get('header.color');
+
+        return ''.
+            ($headerColor?'text-bg-'.$headerColor: 'bg-body').
+            //($this->_config->get('header.darktext')?' navbar-light':' navbar-dark').
+            ($this->_config->get('header.border')?'': ' border-bottom-0').
             ($this->_config->get('header.smalltext')?' text-sm':'')
             ;
     }

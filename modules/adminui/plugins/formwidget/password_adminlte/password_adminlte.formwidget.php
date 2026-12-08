@@ -22,7 +22,7 @@ class password_adminlteFormWidget extends password_htmlFormWidget {
         extract($btnLabels);
 
         echo <<<EOHTML
-            <div class="jforms-password-buttons input-group-append">
+            <div class="jforms-password-buttons">
                 <button type="button" class="btn btn-outline-secondary jforms-password-toggle-visibility" title="$showLabel">
                     <img src="$urlshow"  data-src-show="$urlshow"  data-src-hide="$urlhide" alt="$showLabel" width="15" class="jforms-password-visibility"/>
                 </button>

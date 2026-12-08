@@ -29,7 +29,7 @@ class AdminUIBareResponse extends AbstractHtmlResponse
 
         $cssClass = $this->_UIConfig->get('bareBodyCSSClass');
         if ($cssClass == '') {
-            $cssClass = "hold-transition skin-blue login-page";
+            $cssClass = "login-page";
         }
         $this->addBodyClass($cssClass);
     }

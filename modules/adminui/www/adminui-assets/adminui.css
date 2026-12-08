@@ -3,14 +3,6 @@
     text-align:center;
 }
 
-
-.pull-left {
-    float: left;
-}
-.pull-right {
-    float: right;
-}
-
 .login-box-body .error-page {
     width:auto;
 }
@@ -68,9 +60,4 @@ legend {
 
 .jelix-toast-msg {
     display:none;
-}
-
-.toasts-top-right {
-    top: 4em;
-    right: 2em;
 }

@@ -1,7 +1,7 @@
 <?php
 /**
  * @author   Laurent Jouanneau
- * @copyright 2019-2024 Laurent Jouanneau
+ * @copyright 2019-2026 Laurent Jouanneau
  * @link     http://jelix.org
  * @licence MIT
  */
@@ -84,6 +84,9 @@ class AdminUIResponse extends AbstractHtmlResponse
             else {
                 $this->showErrorPage();
             }
+            if ($this->_UIConfig->get('darkmode')) {
+                $this->setBodyAttributes(['data-bs-theme',"dark"]);
+            }
             $this->addBodyClass($this->uiManager->bodyCssClass());
         }
         else {
@@ -94,7 +97,7 @@ class AdminUIResponse extends AbstractHtmlResponse
             $this->showErrorPage();
             $cssClass = $this->_UIConfig->get('bareBodyCSSClass');
             if ($cssClass == '') {
-                $cssClass = "hold-transition skin-blue login-page";
+                $cssClass = "login-page";
             }
             $this->addBodyClass($cssClass);
         }

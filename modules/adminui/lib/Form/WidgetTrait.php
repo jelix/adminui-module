@@ -15,7 +15,7 @@ trait WidgetTrait
     protected function getLabelAttributes($editMode)
     {
         $attr = parent::getLabelAttributes($editMode);
-        $attr['class'] .= ' control-label';
+        $attr['class'] .= ' form-label';
         if (!$editMode) {
             $attr['class'] .= ' col-sm-2';
         }

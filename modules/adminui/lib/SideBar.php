@@ -1,7 +1,7 @@
 <?php
 /**
  * @author   Laurent Jouanneau
- * @copyright 2019-2022 Laurent Jouanneau
+ * @copyright 2019-2026 Laurent Jouanneau
  * @link     http://jelix.org
  * @licence MIT
  */
@@ -80,10 +80,13 @@ class SideBar extends Bar {
 
     function cssClass()
     {
-        return 'sidebar-'.
-            ($this->_config->get('sidebar.dark')?'dark-':'light-').
-            $this->_config->get('sidebar.current-item.color')
-            ;
+        // return 'sidebar-'.$this->_config->get('sidebar.current-item.color')
+        return 'bg-body-secondary shadow';
+    }
+
+    function dataThemeAttribute()
+    {
+        return $this->_config->get('sidebar.dark') ? 'dark' : '';
     }
 
     function navCssClass()

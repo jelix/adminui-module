@@ -1,8 +1,8 @@
-<div class="float-right hidden-xs">
+<div class="float-end d-none d-sm-inline-block">
     <a href="https://adminlte.io">AdminLTE</a> Theme
 </div>
 {if $appHtmlCopyright}
-    <div class="float-left hidden-xs">
+    <div class="float-start d-none d-sm-inline-block">
         {$appHtmlCopyright}
     </div>
 {/if}

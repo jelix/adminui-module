@@ -18,7 +18,7 @@
             <div class="card-body">
 
                 {formcontrols}
-                <div class="form-group">
+                <div class="mb-3">
                     {ctrl_label}
                     {ctrl_control}
                 </div>

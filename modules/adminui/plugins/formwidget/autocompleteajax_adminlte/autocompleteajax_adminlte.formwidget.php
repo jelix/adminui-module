@@ -22,9 +22,7 @@ class autocompleteajax_adminlteFormWidget extends autocompleteajax_htmlFormWidge
         echo '<div class="autocomplete-box  input-group"><input type="text" ';
         $this->_outputAttr($attrAutoComplete);
         echo '>
-                <span class="input-group-btn">
-                    <button class="autocomplete-trash btn btn-info btn-flat" title="'.jLocale::get('jelix~ui.buttons.erase').'" type="button">'.jLocale::get('jelix~ui.buttons.erase').'</button>
-                </span> 
+                <button class="autocomplete-trash btn btn-info" title="'.jLocale::get('jelix~ui.buttons.erase').'" type="button">'.jLocale::get('jelix~ui.buttons.erase').'</button> 
 
                 <span class="autocomplete-no-search-results" style="display:none">
                 '.jLocale::get('jelix~jforms.autocomplete.no.results').'</span> 

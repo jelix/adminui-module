@@ -38,7 +38,7 @@ class passwordeditor_adminlteFormWidget extends passwordeditor_htmlFormWidget {
         extract($btnLabels);
 
         echo <<<EOHTML
-        <div class="jforms-password-buttons input-group-append">
+        <div class="jforms-password-buttons">
             <button type="button" class="btn btn-outline-secondary jforms-password-regenerate" title="$regenerateLabel">
                 <img src="$urlreg" alt="$regenerateLabel" width="15"/>
             </button>

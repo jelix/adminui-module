@@ -4,16 +4,16 @@
 <div class="card bg-gradient-info">
     <div class="card-header border-0">
         <h3 class="card-title">
-            <i class="fas fa-th mr-1"></i>
+            <i class="bi bi-grid-3x3 me-1"></i>
             Sales Graph
         </h3>
 
         <div class="card-tools">
-            <button type="button" class="btn bg-info btn-sm" data-card-widget="collapse">
-                <i class="fas fa-minus"></i>
+            <button type="button" class="btn bg-info btn-sm" data-lte-toggle="card-collapse">
+                <i class="bi bi-dash"></i>
             </button>
-            <button type="button" class="btn bg-info btn-sm" data-card-widget="remove">
-                <i class="fas fa-times"></i>
+            <button type="button" class="btn bg-info btn-sm" data-lte-toggle="card-remove">
+                <i class="bi bi-x-lg"></i>
             </button>
         </div>
     </div>

@@ -1,19 +1,19 @@
 {assign $badgeclass=array(
-'primary'=>'badge-primary',
-'secondary'=>'badge-default',
-'success'=>'badge-success',
-'danger'=>'badge-danger',
-'warning'=>'badge-warning',
-'info'=>'badge-info',)}
+'primary'=>'text-bg-primary',
+'secondary'=>'text-bg-secondary',
+'success'=>'text-bg-success',
+'danger'=>'text-bg-danger',
+'warning'=>'text-bg-warning',
+'info'=>'text-bg-info',)}
 
 <li class="nav-item dropdown">
-    <a class="nav-link" data-toggle="dropdown" href="#" aria-expanded="false" title="{$label|eschtml}">
-        <i class="fa fa-{$icon}"></i> {if $showLabel}<span class="nav-item-label">{$label|eschtml}</span>{/if}
+    <a class="nav-link" data-bs-toggle="dropdown" href="#" aria-expanded="false" title="{$label|eschtml}">
+        <i class="bi bi-{$icon}"></i> {if $showLabel}<span class="nav-item-label">{$label|eschtml}</span>{/if}
         {foreach $badgePills as $badge}
             <span class="badge navbar-badge {$badgeclass[$badge['type']]}">{$badge['label']|eschtml}</span>
         {/foreach}
     </a>
-    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+    <div class="dropdown-menu dropdown-menu-xl dropdown-menu-end">
         {if $header}<span class="dropdown-item dropdown-header">{$header}</span>
         <div class="dropdown-divider"></div>
         {/if}
@@ -26,24 +26,26 @@
             </a>
             {elseif get_class($link) == "Jelix\AdminUI\NavBar\MessageItem"}
                 <a href="{$link->getUrl()}" {if $link->toNewWindow()}target="_blank"{/if} class="dropdown-item">
-                    <div class="media">
+                    <div class="d-flex">
                         {if $link->getSenderImage()}
-                            <img src="{$link->getSenderImage()}" class="img-circle img-size-50 mr-3" alt="{$link->getSenderName()|eschtml}">
+                        <div class="flex-shrink-0">
+                            <img src="{$link->getSenderImage()}" class="rounded-circle img-size-50 me-3" alt="{$link->getSenderName()|eschtml}">
+                         </div>
                         {/if}
-                        <div class="media-body">
-                           <h3 class="dropdown-item-title">{$link->getSenderName()|eschtml}</h3>
-                            <p class="text-sm">{$link->getSubject()|eschtml}</p>
-                            <p class="text-sm text-muted">
-                                <i class="far fa-clock mr-1"></i> {$link->getDate()|jdatetime}
+                        <div class="flex-grow-1">
+                            <p class="dropdown-item-title">{$link->getSenderName()|eschtml}</p>
+                            <p class="fs-7">{$link->getSubject()|eschtml}</p>
+                            <p class="fs-7 text-secondary">
+                                <i class="bi bi-clock-fill me-1"></i> {$link->getDate()|jdatetime}
                             </p>
                         </div>
                     </div>
                 </a>
             {elseif get_class($link) == "Jelix\AdminUI\NavBar\NotificationItem"}
                 <a href="{$link->getUrl()}" class="dropdown-item">
-                    <i class="fa fa-{$link->getIcon()} mr-2"></i>
+                    <i class="bi bi-{$link->getIcon()} me-2"></i>
                     {$link->getLabel()}
-                    <span class="float-right text-muted text-sm">{$link->getDate()|jdatetime}</span>
+                    <span class="float-end text-secondary fs-7">{$link->getDate()|jdatetime}</span>
                 </a>
             {else}
                 {$link}

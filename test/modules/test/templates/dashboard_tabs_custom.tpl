@@ -2,16 +2,16 @@
 <div class="card">
     <div class="card-header">
         <h3 class="card-title">
-            <i class="fas fa-chart-pie mr-1"></i>
+            <i class="bi bi-pie-chart me-1"></i>
             Sales
         </h3>
         <div class="card-tools">
-            <ul class="nav nav-pills ml-auto">
+            <ul class="nav nav-pills ms-auto">
                 <li class="nav-item">
-                    <a class="nav-link active" href="#revenue-chart" data-toggle="tab">Area</a>
+                    <a class="nav-link active" href="#revenue-chart" data-bs-toggle="tab">Area</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#sales-chart" data-toggle="tab">Donut</a>
+                    <a class="nav-link" href="#sales-chart" data-bs-toggle="tab">Donut</a>
                 </li>
             </ul>
         </div>

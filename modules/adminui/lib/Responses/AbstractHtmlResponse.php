@@ -77,6 +77,11 @@ class AbstractHtmlResponse extends \jResponseHtml
             $this->title .= ($this->title != '' ? ' - ':''). $appTitle;
         }
 
+        $this->addMeta(['name'=> 'color-scheme', 'content' => 'light dark']);
+        $this->addMeta(['name'=> 'theme-color', 'content' => '#007bff', 'media' =>'(prefers-color-scheme: light)' ]);
+        $this->addMeta(['name'=> 'theme-color', 'content' => '#1a1a1a', 'media' =>'(prefers-color-scheme: dark)' ]);
+        $this->addMeta(['name'=> 'supported-color-schemes', 'content' => 'light dark']);
+
         $this->body->assignIfNone('appHtmlLogo', $confAdminUI['htmlLogo']);
         $this->body->assignIfNone('appHtmlLogoMini', $confAdminUI['htmlLogoMini']);
         $this->body->assignIfNone('appHtmlCopyright', $confAdminUI['htmlCopyright']);
