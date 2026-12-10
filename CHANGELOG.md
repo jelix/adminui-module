@@ -14,11 +14,21 @@ Changelog
   the method `SideBar::showMenuItemSearch()`, not by the configuration 
   parameter `disableDashboardMenuItem`.
 - the configuration parameter `disableDashboardMenuItem` has been renamed to `sidebar.disableDashboardMenuItem`.
+- Predefined sub menus and the dashboard menu item are not initialized automatically anymore into the sidebar.
+  The application should call these new methods `SideBar::addPredefinedSubMenus()`
+  and `SideBar::addDashboardMenuItem()` when setting up the sidebar.
+- When calling the new method `SideBar::addDashboardMenuItem()`, the dashboard menu item is shown
+  only if the configuration parameter `sidebar.disableDashboardMenuItem` is true.
 
-Upgrade:
+
+Migration instructions:
 
 - read [the migration guide of AdminLTE](https://adminlte.io/themes/v4/docs/migration.html) to know how to migrate your templates. 
 - change your vhost alias for adminlte-assets, to the  modules/adminui/www/adminlte-assets/ directory
+- During the setup of your application menu:
+  - If your application is using predefined submenus of the sidebar (`crud`, `refdata`, `users`, `system`), 
+    you must call the new method `SideBar::addPredefinedSubMenus()`
+  - If you want keep the dashboard menu item into the sidebar, call `SideBar::addDashboardMenuItem()`
 
 
 1.1.1

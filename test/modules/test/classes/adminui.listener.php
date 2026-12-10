@@ -76,6 +76,9 @@ class adminuiListener extends jEventListener
 
 
         // ------------- Sidebar bar
+        $sidebar = $uim->sidebar();
+        $sidebar->addDashboardMenuItem();
+        $sidebar->addPredefinedSubMenus();
 
         $navigation = new SubMenu('nav', 'Navigation', 10);
         $dashboard = new SubMenu('pages', 'Pages', 10);
@@ -124,9 +127,9 @@ class adminuiListener extends jEventListener
 
         $navigation->addMenuItem($multilevel);
 
-        $uim->sidebar()->addMenuItem($navigation);
+        $sidebar->addMenuItem($navigation);
 
-        $uim->sidebar()->getSubMenu('system')->addLinkItem('Configuration', '#');
+        $sidebar->getSubMenu('system')->addLinkItem('Configuration', '#');
 
         //$uim->sidebar()->setColor('cyan', true);
 

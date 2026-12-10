@@ -8,6 +8,7 @@
 
 namespace Jelix\AdminUI;
 use Jelix\AdminUI\Bar\Bar;
+use Jelix\AdminUI\SideBar\LinkMenuItem;
 use Jelix\AdminUI\SideBar\SubMenu;
 
 class SideBar extends Bar {
@@ -15,15 +16,37 @@ class SideBar extends Bar {
 
     protected $topMenu = null;
 
+    protected $menuItemSearchEnabled = false;
+
     function __construct(UIConfig $config)
     {
         parent::__construct($config);
-        $this->topMenu = new SubMenu('top','');
+        $this->topMenu = new SubMenu('top', '');
+    }
 
-        if (!$config->get('disableDashboardMenuItem')) {
-            $this->topMenu->addLinkItem(\jLocale::get('adminui~ui.menu.item.dashboard'), \jUrl::get('adminui~default:index'), 'tachometer-alt');
+    /**
+     * Adds the dashboard menu item at the top of the sidebar.
+     *
+     * @return void
+     * @throws \jExceptionSelector
+     */
+    function addDashboardMenuItem()
+    {
+        if (!$this->_config->get('sidebar.disableDashboardMenuItem')) {
+            $url = new LinkMenuItem(\jLocale::get('adminui~ui.menu.item.dashboard'), \jUrl::get('adminui~default:index'), 'tachometer-alt', 0);
+            $this->topMenu->addMenuItem($url);
         }
+    }
 
+    /**
+     * Creates some classical sub menus for CRUDS, reference data, users management
+     * and system configuration.
+     *
+     * @return void
+     * @throws \jExceptionSelector
+     */
+    function addPredefinedSubMenus()
+    {
         $crud = new SubMenu('crud', \jLocale::get('adminui~ui.menu.item.crud'), 70);
         $this->topMenu->addMenuItem($crud);
         $refdata = new SubMenu('refdata', \jLocale::get('adminui~ui.menu.item.refdata'), 80);
@@ -45,7 +68,9 @@ class SideBar extends Bar {
     }
 
     /**
-     * @param string $menuId
+     * Search recursively a submenu
+     *
+     * @param string $menuId the id of the submenu
      * @return SubMenu|null
      */
     function getSubMenu($menuId) {

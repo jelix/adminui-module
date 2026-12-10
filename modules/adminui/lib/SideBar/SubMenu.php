@@ -1,7 +1,7 @@
 <?php
 /**
  * @author   Laurent Jouanneau
- * @copyright 2019 Laurent Jouanneau
+ * @copyright 2019-2026 Laurent Jouanneau
  * @link     http://jelix.org
  * @licence MIT
  */
@@ -47,6 +47,12 @@ class SubMenu extends MenuItem
         $this->childItems[] = $item;
     }
 
+    /**
+     * Search recursively a submenu
+     *
+     * @param string $menuId the submenu menu id
+     * @return MenuItem|null
+     */
     function getSubMenu($menuId) {
         $subMenuList = [];
         // see if the expected menu is one of the children
@@ -74,14 +80,14 @@ class SubMenu extends MenuItem
      * @param string $icon
      * @return LinkMenuItem
      */
-    function addLinkItem($label, $url, $icon = '') {
-        $url = new LinkMenuItem($label, $url, $icon, count($this->childItems));
+    function addLinkItem($label, $url, $icon = '', $order = -1) {
+        $url = new LinkMenuItem($label, $url, $icon, ($order > -1 ? $order: count($this->childItems)));
         $this->childItems[] = $url;
         return $url;
     }
 
-    function addJelixLinkItem($label, $selector, $parameters, $icon = '') {
-        $url = new JelixLinkMenuItem($label, $selector, $parameters, $icon, count($this->childItems));
+    function addJelixLinkItem($label, $selector, $parameters, $icon = '', $order = -1) {
+        $url = new JelixLinkMenuItem($label, $selector, $parameters, $icon, ($order > -1 ? $order: count($this->childItems)));
         $this->childItems[] = $url;
         return $url;
     }
@@ -92,8 +98,8 @@ class SubMenu extends MenuItem
      * @param string $icon
      * @return HtmlMenuItem
      */
-    function addHtmlItem($label, $html, $icon = '') {
-        $item = new HtmlMenuItem($label, $html, $icon, count($this->childItems));
+    function addHtmlItem($label, $html, $icon = '', $order = -1) {
+        $item = new HtmlMenuItem($label, $html, $icon, ($order > -1 ? $order: count($this->childItems)));
         $this->childItems[] = $item;
         return $item;
     }
