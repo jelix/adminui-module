@@ -1,4 +1,7 @@
 <?php
+
+use Jelix\IniFile\IniModifier;
+
 /**
  * @author     Laurent Jouanneau
  * @copyright  2026 Laurent Jouanneau
@@ -46,5 +49,10 @@ class adminuiModuleUpgrader_03adminlte4 extends \Jelix\Installer\Module\Installe
         $config = $helpers->getConfigIni();
         $config->removeValue('header.darktext', 'adminui');
 
+        foreach($config as $configFile) {
+            if ($configFile instanceof IniModifier) {
+                $configFile->renameValue('disableDashboardMenuItem', 'sidebar.disableDashboardMenuItem', 'adminui');
+            }
+        }
     }
 }

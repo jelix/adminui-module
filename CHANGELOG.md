@@ -13,6 +13,7 @@ Changelog
 - The display of the menu item search into the sidebar is now triggered by
   the method `SideBar::showMenuItemSearch()`, not by the configuration 
   parameter `disableDashboardMenuItem`.
+- the configuration parameter `disableDashboardMenuItem` has been renamed to `sidebar.disableDashboardMenuItem`.
 
 Upgrade:
 

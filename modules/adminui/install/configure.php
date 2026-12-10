@@ -62,7 +62,7 @@ class adminuiModuleConfigurator extends \Jelix\Installer\Module\Configurator {
             'htmlCopyright' => '<strong>Copyright &copy; '.date('Y').' My Company</strong>.',
             'dashboardTemplate'=>'',
             'dashboardAuthRequired'=>'inherit',
-            'disableDashboardMenuItem' => false,
+            'sidebar.disableDashboardMenuItem' => false,
             'bodyCSSClass'=>"bg-body-tertiary",
             'bareBodyCSSClass'=>"bg-body-tertiary",
             'loginBodyCSSClass'=>"login-page",

@@ -32,7 +32,6 @@ class UIConfig {
 
                 'dashboardTemplate' =>  '',
                 'dashboardAuthRequired'=> 'inherit',
-                'disableDashboardMenuItem' =>  false,
                 'fullScreenModeEnabled' => false,
 
                 'showPreloader' => false,
@@ -51,6 +50,7 @@ class UIConfig {
 
                 'header.brand.smalltext ' =>  false,
 
+                'sidebar.disableDashboardMenuItem' =>  false,
                 'sidebar.collapsed' =>  false,
                 'sidebar.fixed' =>  false,
                 'sidebar.mini' =>  true,

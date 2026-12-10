@@ -37,8 +37,8 @@ adminlteAssetsUrl="adminlte-assets/"
 ; the template to use for the dashboard. You should create your own template.
 dashboardTemplate="mymodule~dashboard"
 
-; hide the dashboard item into the sidebar
-disableDashboardMenuItem=off
+; hide the dashboard item into the sidebar, especially if you don't show the dashboard into your application
+sidebar.disableDashboardMenuItem=off
 
 ; show the button into the header, to activate the full screen mode 
 fullScreenModeEnabled=off

@@ -111,7 +111,6 @@ loginBodyCSSClass="login-page"
 adminlteAssetsUrl="adminlte-assets/"
 
 dashboardTemplate="test~dashboard"
-disableDashboardMenuItem=off
 fullScreenModeEnabled=off
 
 ; show a preloader icon with a vertical animation
@@ -158,6 +157,8 @@ sidebar.nav.child.indent=off
 sidebar.nav.child.collapsed=
 ; .nav-sidebar.text-sm
 sidebar.nav.smalltext = off
+
+sidebar.disableDashboardMenuItem=off
 
 ; .main-sidebar.sidebar-dark-<color> or .main-sidebar.sidebar-light-<color>
 sidebar.dark=on
