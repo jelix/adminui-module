@@ -10,7 +10,9 @@ Changelog
 - no more dependencies to the `almasaeed2010/adminlte` package, as it does not contain no more all "plugins" assets.
   all web assets are now bundled into the module
 - it does not require jQuery any more. 
-  
+- The display of the menu item search into the sidebar is now triggered by
+  the method `SideBar::showMenuItemSearch()`, not by the configuration 
+  parameter `disableDashboardMenuItem`.
 
 Upgrade:
 

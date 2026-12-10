@@ -61,9 +61,14 @@ class SideBar extends Bar {
         return $this->subMenus[$menuId];
     }
 
+    function showMenuItemSearch($enable = true)
+    {
+        $this->menuItemSearchEnabled = $enable;
+    }
+
     function isSearchFormMenuEnabled()
     {
-        return ($this->_config->get('disableDashboardMenuItem') === true);
+        return $this->menuItemSearchEnabled;
     }
 
     /**
