@@ -13,5 +13,8 @@
     <url pathinfo="/form/data" action="default:formdata"/>
     <url pathinfo="/page/err404" action="default:error404"/>
     <url pathinfo="/page/err500" action="default:error500"/>
+    <url pathinfo="/profile/" action="profile:index"/>
+    <url pathinfo="/profile/changepassword" action="profile:changepassword"/>
+    <url pathinfo="/profile/preferences" action="profile:preferences"/>
 
 </suburls>

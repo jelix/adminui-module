@@ -10,6 +10,7 @@ use Jelix\AdminUI\Dashboard\HtmlBox;
 use Jelix\AdminUI\Dashboard\SmallBox;
 use Jelix\AdminUI\Dashboard\SmallBox2;
 use Jelix\AdminUI\Link;
+use Jelix\AdminUI\SideBar\JelixLinkMenuItem;
 use Jelix\AdminUI\SideBar\SubMenu;
 use Jelix\AdminUI\SideBar\LinkMenuItem;
 use Jelix\AdminUI\ControlSideBar\Panel;
@@ -18,16 +19,17 @@ class adminuiListener extends jEventListener
 {
 
     protected $eventMapping = array(
-        'adminui.loading' => 'onAdminUILoading',
+        'adminui.global.loading' => 'onAdminUIGlobalLoading',
+        'adminui.context.loading' => 'onAdminUIContextLoading',
         'adminui.dashboard.loading' => 'onDashboardLoading'
     );
 
     /**
-     * @param jEvent $event
+     * @param \Jelix\AdminUI\Event $event
      */
-    function onAdminUILoading($event) {
+    function onAdminUIGlobalLoading($event) {
         /** @var \Jelix\AdminUI\UIManager $uim */
-        $uim = $event->uiManager;
+        $uim = $event->UI();
 
         // ------------- Navigation bar
         //$uim->navbar()->setColor('blue', true);
@@ -56,7 +58,10 @@ class adminuiListener extends jEventListener
 
         $accountMenu = $uim->navbar()->accountMenu();
         //$accountMenu->setNotAuthenticated(jUrl::get('test~default:login'));
-        $accountMenu->setAuthenticated('laurentj', 'Laurent Jouanneau', jUrl::get('test~default:login'), '#profile', \jApp::urlBasePath().'adminlte-assets/assets/img/user2-160x160.jpg');
+        $accountMenu->setAuthenticated('laurent', 'Laurent',
+            jUrl::get('test~default:login'),
+            jUrl::get('test~profile:index'),
+            \jApp::urlBasePath().'adminlte-assets/assets/img/user2-160x160.jpg');
         $accountMenu->addLink(new Link('#prefs', 'Your preferences'));
 
         $messagesMenu = new \Jelix\AdminUI\NavBar\DropDownMessages('#messages', 'Chat', 'chat-text');
@@ -77,59 +82,13 @@ class adminuiListener extends jEventListener
 
         // ------------- Sidebar bar
         $sidebar = $uim->sidebar();
-        $sidebar->addDashboardMenuItem();
-        $sidebar->addPredefinedSubMenus();
+        if ($event->isInContext('default')) {
+            $sidebar->addDashboardMenuItem();
+        }
+        else {
+            $sidebar->addMenuItem(new JelixLinkMenuItem('Back to main page', 'test~default:index', array(),'house'));
+        }
 
-        $navigation = new SubMenu('nav', 'Navigation', 10);
-        $dashboard = new SubMenu('pages', 'Pages', 10);
-        $dashboard->setIcon('book');
-        $dashboard->addJelixLinkItem('index test', 'test~default:index', array(), 'circle');
-        $dashboard->addJelixLinkItem('index adminui', 'adminui~default:index', array(),'circle');
-        $dashboard->addJelixLinkItem('form', 'test~default:form', array(),'edit');
-        $dashboard->addJelixLinkItem('err404', 'test~default:error404', array(),'edit');
-        $dashboard->addJelixLinkItem('err500', 'test~default:error500', array(),'edit');
-        $dashboard->addJelixLinkItem('login', 'test~default:login', array(),'edit');
-        $navigation->addMenuItem($dashboard);
-
-        $layout = new SubMenu('layout', 'Layout Options', 20);
-        $layout->setIcon('copy');
-        $layout->setBadgePill(4);
-        $layout->addLinkItem('Top Navigation', '#top-nav', 'circle');
-        $layout->addLinkItem('Boxed', '#boxed', 'circle');
-        $layout->addLinkItem('Fixed', '#fixed', 'circle');
-        $layout->addLinkItem('Collapsed Sidebar', '#collapsed-sidebar', 'circle');
-        $navigation->addMenuItem($layout);
-
-        $widget = $navigation->addLinkItem('Widgets', '#widgets', 'th');
-        $widget->setOrder(30);
-        $widget->setBadgePill('new', $widget::BADGE_PILL_SUCCESS);
-
-        $multilevel =  new SubMenu('multilevel', 'Multilevel', 40);
-        $multilevel->setIcon('share');
-        $level1 = $multilevel->addLinkItem('Level One 1', '#', 'circle-fill');
-        $level1->setOrder(10);
-        $level1->setBadgePill('5', $widget::BADGE_PILL_SUCCESS, 'a');
-        $level1->setBadgePill('8', $widget::BADGE_PILL_WARNING, 'b');
-        $level1->setBadgePill('2', $widget::BADGE_PILL_DANGER, 'c');
-            $levelone =  new SubMenu('levelone', 'Level One 2', 20);
-            $levelone->setIcon('circle-fill');
-            $levelone->addLinkItem('Level Two 1', '#', 'circle')->setOrder(10);
-                $leveltwo =  new SubMenu('leveltwo', 'Level Two 2', 20);
-                $leveltwo->setIcon('circle');
-                $leveltwo->addLinkItem('Level three 1', '#', 'record-circle-fill')->setOrder(10);
-                $item = $leveltwo->addLinkItem('Level three 2', '#', 'record-circle-fill');
-                $item->setOrder(20);
-                //$item->setActive();
-                $leveltwo->addLinkItem('Level three 3', '#', 'record-circle-fill')->setOrder(30);
-            $levelone->addMenuItem($leveltwo);
-        $multilevel->addMenuItem($levelone);
-        $multilevel->addLinkItem('Level One 3', '#', 'circle-fill')->setOrder(30);
-
-        $navigation->addMenuItem($multilevel);
-
-        $sidebar->addMenuItem($navigation);
-
-        $sidebar->getSubMenu('system')->addLinkItem('Configuration', '#');
 
         //$uim->sidebar()->setColor('cyan', true);
 
@@ -143,6 +102,79 @@ class adminuiListener extends jEventListener
         $homePanel = new Panel('home', 'Activity', 'home', 5);
         $homePanel->setContent($tpl->fetch('test~control_sidebar_activity'));
         $uim->controlSidebar()->addPanel($homePanel);
+    }
+
+    /**
+     * @param \Jelix\AdminUI\Event $event
+     */
+    function onAdminUIContextLoading($event)
+    {
+        /** @var \Jelix\AdminUI\UIManager $uim */
+        $uim = $event->UI();
+        $sidebar = $uim->sidebar();
+
+        if ($event->isInContext('default')) {
+            $sidebar->addPredefinedSubMenus();
+
+            $navigation = new SubMenu('nav', 'Navigation', 10);
+            $dashboard = new SubMenu('pages', 'Pages', 10);
+            $dashboard->setIcon('book');
+            $dashboard->addJelixLinkItem('index test', 'test~default:index', array(), 'circle');
+            $dashboard->addJelixLinkItem('index adminui', 'adminui~default:index', array(),'circle');
+            $dashboard->addJelixLinkItem('form', 'test~default:form', array(),'edit');
+            $dashboard->addJelixLinkItem('profile context', 'test~profile:index', array(),'person');
+            $dashboard->addJelixLinkItem('err404', 'test~default:error404', array(),'edit');
+            $dashboard->addJelixLinkItem('err500', 'test~default:error500', array(),'edit');
+            $dashboard->addJelixLinkItem('login', 'test~default:login', array(),'edit');
+            $navigation->addMenuItem($dashboard);
+
+            $layout = new SubMenu('layout', 'Layout Options', 20);
+            $layout->setIcon('copy');
+            $layout->setBadgePill(4);
+            $layout->addLinkItem('Top Navigation', '#top-nav', 'circle');
+            $layout->addLinkItem('Boxed', '#boxed', 'circle');
+            $layout->addLinkItem('Fixed', '#fixed', 'circle');
+            $layout->addLinkItem('Collapsed Sidebar', '#collapsed-sidebar', 'circle');
+            $navigation->addMenuItem($layout);
+
+            $widget = $navigation->addLinkItem('Widgets', '#widgets', 'th');
+            $widget->setOrder(30);
+            $widget->setBadgePill('new', $widget::BADGE_PILL_SUCCESS);
+
+            $multilevel =  new SubMenu('multilevel', 'Multilevel', 40);
+            $multilevel->setIcon('share');
+            $level1 = $multilevel->addLinkItem('Level One 1', '#', 'circle-fill');
+            $level1->setOrder(10);
+            $level1->setBadgePill('5', $widget::BADGE_PILL_SUCCESS, 'a');
+            $level1->setBadgePill('8', $widget::BADGE_PILL_WARNING, 'b');
+            $level1->setBadgePill('2', $widget::BADGE_PILL_DANGER, 'c');
+            $levelone =  new SubMenu('levelone', 'Level One 2', 20);
+            $levelone->setIcon('circle-fill');
+            $levelone->addLinkItem('Level Two 1', '#', 'circle')->setOrder(10);
+            $leveltwo =  new SubMenu('leveltwo', 'Level Two 2', 20);
+            $leveltwo->setIcon('circle');
+            $leveltwo->addLinkItem('Level three 1', '#', 'record-circle-fill')->setOrder(10);
+            $item = $leveltwo->addLinkItem('Level three 2', '#', 'record-circle-fill');
+            $item->setOrder(20);
+            //$item->setActive();
+            $leveltwo->addLinkItem('Level three 3', '#', 'record-circle-fill')->setOrder(30);
+            $levelone->addMenuItem($leveltwo);
+            $multilevel->addMenuItem($levelone);
+            $multilevel->addLinkItem('Level One 3', '#', 'circle-fill')->setOrder(30);
+
+            $navigation->addMenuItem($multilevel);
+
+            $sidebar->addMenuItem($navigation);
+
+            $sidebar->getSubMenu('system')->addLinkItem('Configuration', '#');
+        }
+        elseif ($event->isInContext('profile')) {
+            $navigation = new SubMenu('profile', 'My profile', 10);
+            $navigation->addMenuItem(new JelixLinkMenuItem('Edit Profile', 'test~profile:index', array(),'person'));
+            $navigation->addMenuItem(new JelixLinkMenuItem('Change Password', 'test~profile:changepassword', array(),'lock'));
+            $navigation->addMenuItem(new JelixLinkMenuItem('Preferences', 'test~profile:preferences', array(),'ui-radios'));
+            $sidebar->addMenuItem($navigation);
+        }
     }
 
     /**

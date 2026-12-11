@@ -114,8 +114,15 @@ Setting up the content of the user interface
 
 By default, the interface is almost empty: nothing into the sidebar, into the navbar etc..
 
-It's up to you to fill these spaces. You do it by creating a listener to the
-event `adminui.loading`.
+It's up to you to fill these spaces. You do it by creating listeners to two
+events:
+
+- `adminui.global.loading`: to configure elements common to all contexts
+  (navbar, account menu, shared sidebar entries…).
+- `adminui.context.loading`: to configure elements specific to the current
+  context. It is optional if you don't use context.
+
+See [the context documentation](context.md) to learn more about contexts.
 
 So, in the main module of your application, you should create a listener, into
 the `classes` directory of your module. Let's call it `adminui.listener.php`.
@@ -125,16 +132,26 @@ the `classes` directory of your module. Let's call it `adminui.listener.php`.
 class adminuiListener extends jEventListener
 {
     protected $eventMapping = array(
-        'adminui.loading' => 'onAdminUILoading',
+        'adminui.global.loading' => 'onAdminUIGlobalLoading',
+        'adminui.context.loading' => 'onAdminUIContextLoading',
     );
 
     /**
-     * @param jEvent $event
+     * @param \Jelix\AdminUI\Event $event
      */
-    function onAdminUILoading($event) {
-        /** @var \Jelix\AdminUI\UIManager $uim */
-        $uim = $event->uiManager;
+    function onAdminUIGlobalLoading($event) {
+        $uim = $event->UI();
 
+        // configure common UI elements here
+    }
+
+    /**
+     * @param \Jelix\AdminUI\Event $event
+     */
+    function onAdminUIContextLoading($event) {
+        $uim = $event->UI();
+
+        // configure context-specific UI elements here
     }
 }
 ```
@@ -145,15 +162,20 @@ Don't forget to declare the listener into the event.xml file of your module:
 <?xml version="1.0" encoding="UTF-8"?>
 <events xmlns="http://jelix.org/ns/events/1.0">
     <listener name="adminui">
-        <event name="adminui.loading" />
+        <event name="adminui.global.loading" />
+        <event name="adminui.context.loading" />
     </listener>
 </events>
 ```
 
 
-The listener receives a `\Jelix\AdminUI\UIManager` object in the event. This object
-contains API to setup the different components of the interface. It has
-some methods to retrieve these components like: `navbar()`, `sidebar()` and `controlSidebar()`.
+Both events use a `\Jelix\AdminUI\Event` object. Use `$event->UI()` to get
+the `\Jelix\AdminUI\UIManager` object, and `$event->isInContext('name')` to
+check the current context.
+
+The UIManager contains API to setup the different components of the interface.
+It has some methods to retrieve these components like: `navbar()`, `sidebar()`
+and `controlSidebar()`.
 These methods return some object allowing you to manipulate the components:
 - add some menu items
 - add some popup menu

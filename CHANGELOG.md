@@ -5,6 +5,12 @@ Changelog
 2.0.0-pre
 ----------
 
+New features:
+
+- Support of contexts:  a context determines what is displayed in the navbar, sidebar, control sidebar, etc.
+  So in a same application, you can have different menus or navbar items, depending on the page you display.
+
+Other changes:
 
 - Upgrade AdminLTE from 3.12 to 4.10, and so from Bootstrap 4 to Bootstrap 5.
 - no more dependencies to the `almasaeed2010/adminlte` package, as it does not contain no more all "plugins" assets.
@@ -19,7 +25,8 @@ Changelog
   and `SideBar::addDashboardMenuItem()` when setting up the sidebar.
 - When calling the new method `SideBar::addDashboardMenuItem()`, the dashboard menu item is shown
   only if the configuration parameter `sidebar.disableDashboardMenuItem` is true.
-
+- The `adminui.loading` event is replaced by two events: `adminui.global.loading` (common UI) and
+  `adminui.context.loading` (context-specific UI), both using the new `\Jelix\AdminUI\Event` class.
 
 Migration instructions:
 
@@ -29,6 +36,8 @@ Migration instructions:
   - If your application is using predefined submenus of the sidebar (`crud`, `refdata`, `users`, `system`), 
     you must call the new method `SideBar::addPredefinedSubMenus()`
   - If you want keep the dashboard menu item into the sidebar, call `SideBar::addDashboardMenuItem()`
+- migrate your listener on `adminui.loading` by a listener on `adminui.global.loading` (and optionnaly a listener
+  on the `adminui.context.loading` event)
 
 
 1.1.1

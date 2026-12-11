@@ -79,6 +79,7 @@ Usage
 See the `doc/` directory
 
 * [configuration of the main UI](doc/main_ui.md)
+* [contexts: per-section UI customization](doc/context.md)
 * [configuration of the dashboard](doc/dashboard.md)
 * [use adminui widgets for jforms](doc/forms.md)
 

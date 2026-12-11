@@ -46,8 +46,8 @@ class defaultCtrl extends jController
     }
 
     /**
-    *
-    */
+     * Displays the dashboard
+     */
     function index() {
         $rep = $this->getResponse('html');
 

@@ -50,7 +50,8 @@ Without forgetting to declare the event `adminui.dashboard.loading` into the `ev
 <?xml version="1.0" encoding="UTF-8"?>
 <events xmlns="http://jelix.org/ns/events/1.0">
     <listener name="adminui">
-        <event name="adminui.loading" />
+        <event name="adminui.global.loading" />
+        <event name="adminui.context.loading" />
         <event name="adminui.dashboard.loading" />
     </listener>
 </events>

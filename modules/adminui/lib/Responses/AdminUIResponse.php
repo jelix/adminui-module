@@ -44,6 +44,11 @@ class AdminUIResponse extends AbstractHtmlResponse
         return $this->uiManager;
     }
 
+    public function setAdminUIContext(string $context): void
+    {
+        \jApp::coord()->request->setAttribute('adminui.context', $context);
+    }
+
     protected function doAfterActions()
     {
         $showError = 0;
@@ -65,7 +70,37 @@ class AdminUIResponse extends AbstractHtmlResponse
         }
 
         if ($showError < 2) {
-            \jEvent::notify('adminui.loading', array('uiManager' => $this->uiManager));
+            // no errors, let's show the full admin interface
+
+            $rawContext = \jApp::coord()->request->getAttribute('adminui.context', '');
+
+            $aliases = isset(\jApp::config()->adminui_context_aliases)
+                ? (array)\jApp::config()->adminui_context_aliases
+                : [];
+            $canonicalContext = $rawContext;
+            if ($rawContext !== '' && isset($aliases[$rawContext])) {
+                $canonicalContext = $aliases[$rawContext];
+            }
+
+            if ($canonicalContext === '') {
+                $canonicalContext = 'default';
+            }
+
+            $contextList = [$canonicalContext];
+            foreach ($aliases as $alias => $target) {
+                if ($target === $canonicalContext && !in_array($alias, $contextList, true)) {
+                    $contextList[] = $alias;
+                }
+            }
+
+            $event = new \Jelix\AdminUI\Event('adminui.global.loading', $this->uiManager, $contextList);
+            \jEvent::notify($event);
+
+            $event = new \Jelix\AdminUI\Event('adminui.context.loading', $this->uiManager, $contextList);
+            \jEvent::notify($event);
+
+            $this->setBodyAttributes(['data-adminui-context' => $canonicalContext]);
+
             $this->body->assign('navbar', $this->uiManager->navbar());
             $this->body->assign('sidebar', $this->uiManager->sidebar());
             $this->body->assign('controlSidebar', $this->uiManager->controlSidebar());
@@ -85,11 +120,12 @@ class AdminUIResponse extends AbstractHtmlResponse
                 $this->showErrorPage();
             }
             if ($this->_UIConfig->get('darkmode')) {
-                $this->setBodyAttributes(['data-bs-theme',"dark"]);
+                $this->setBodyAttributes(['data-bs-theme' => "dark"]);
             }
             $this->addBodyClass($this->uiManager->bodyCssClass());
         }
         else {
+            // there is an error, let's show the error page
             $this->bodyTpl = $this->bodyBareTplForError;
             $this->showAppMetadata();
             $this->body->assignIfNone('page_title', '');
