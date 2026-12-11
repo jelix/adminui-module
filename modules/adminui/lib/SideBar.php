@@ -27,15 +27,22 @@ class SideBar extends Bar {
     /**
      * Adds the dashboard menu item at the top of the sidebar.
      *
-     * @return void
+     * It may be not added if the configuration disable the dashboard menu item
+     *
+     * @return bool true if the item is shown
      * @throws \jExceptionSelector
      */
-    function addDashboardMenuItem()
+    function addDashboardMenuItem($icon = 'activity')
     {
         if (!$this->_config->get('sidebar.disableDashboardMenuItem')) {
-            $url = new LinkMenuItem(\jLocale::get('adminui~ui.menu.item.dashboard'), \jUrl::get('adminui~default:index'), 'tachometer-alt', 0);
+            $url = new LinkMenuItem(
+                \jLocale::get('adminui~ui.menu.item.dashboard'),
+                \jUrl::get('adminui~default:index'),
+                $icon, 0);
             $this->topMenu->addMenuItem($url);
+            return true;
         }
+        return false;
     }
 
     /**
